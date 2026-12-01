@@ -50,6 +50,15 @@ by the five docs-only filings recorded in the incident section).
     `POST /api/muse/briefing` (a route the text names), and its bundle contains no
     `Set up with your agent` surface (#59's Gate 0). Its headers, by contrast, match
     `public/_headers` on every value the privacy text uses.
+- 2026-11-30, pre-cutoff pass: `2026-11-30-31-archive-refs-pack.md` completes ACT 4 for
+  #31 at `main 573557f` - eight refs present, the issue's 1,1,2,1,3,1,2,2 commit counts
+  reproduce, 115 changed files with 61 byte-identical to main now, 54 landed earlier and
+  **0 never in main**, no tracked file referencing the refs, CI unfiltered only once a commit
+  is pushed (a deletion pushes none), and the act owner-side by credential as well as policy.
+  It records both line-level rules (4,744/4,950 non-space; 5,230/5,439 raw) because the
+  earlier 4,868/5,073 reproduces under neither while the file totals match. Also
+  `2026-11-30-84-adoption-note.md`, the L4/L6/L8 note for #84 drafted ready-to-post and not
+  posted, and `2026-11-30-pre-cutoff-state.md`, the receipt stamped `23:19:17 HST`.
 - Merge test of `30a29317` onto `0b59f724`: clean, exit 0, no conflicting paths, 180
   files, README and `.circleci/config.yml` both preserved. Nothing committed or pushed
   by that test; the detachment worktree was removed.
