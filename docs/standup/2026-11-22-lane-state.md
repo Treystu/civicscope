@@ -36,6 +36,20 @@ by the five docs-only filings recorded in the incident section).
   `30a29317`, and the three #78/#80 cures still on the PR head only. It also records the
   payload's shape (`"issue":{...}` wrapper; the adjacent `"name"` is the assignee, not a
   label) so the six-issue count is reproducible from the page alone.
+- 2026-11-30, two owner-free packs landed inside the 00:00 HST window:
+  - `2026-11-30-59-run-protocol.md`: the #59 runner protocol as commands. Closes the gap
+    between the checklist's "whoever verifies flips the constant" and what that actually
+    requires: `tests/ai/agent-onboarding.test.tsx:183-186` pins
+    `AGENT_ONBOARDING_RUN_STATUS` to `PENDING` and forbids `PASSED` in the markup, so the
+    flip is a two-file change plus a `git grep` for other pins. Adds a measured Gate 0.
+  - `2026-11-30-63-verification-sequence.md`: the #63 deployed-config half as eight numbered
+    checks with commands, expected values, reading rules, and the two method-probe traps.
+  - Both rest on one measurement: the live deployment is `35d931af`, **118 commits behind**
+    `30a29317`, and disagrees with the lane tree in three places - it still serves
+    `"perClientCap":"unset"` (removed under the #83 meter cure), it answers `405` on
+    `POST /api/muse/briefing` (a route the text names), and its bundle contains no
+    `Set up with your agent` surface (#59's Gate 0). Its headers, by contrast, match
+    `public/_headers` on every value the privacy text uses.
 - Merge test of `30a29317` onto `0b59f724`: clean, exit 0, no conflicting paths, 180
   files, README and `.circleci/config.yml` both preserved. Nothing committed or pushed
   by that test; the detachment worktree was removed.
@@ -84,12 +98,12 @@ stalled; its log is workspace-local (`.lane/`) and is deliberately not committed
    because one third-party host stalls a test for its full 300 s bound. Shorter bound or
    an env flag around the live host calls, then one run. Highest value: every #79 number
    quoted downstream depends on it.
-2. **Write the #59 non-author run protocol.** The artefact and in-app handoff exist; what
-   does not is the script a clean-account human executes plus the capture template for
-   `docs/agent-onboarding/run-record.md`. The owner act cannot start without it.
-3. **Turn #63's deployed-config half into a command sequence.** Four checks need a serving
-   build; each is one `curl -I` or one header read. Writing them now makes the post-lift
-   verification mechanical instead of remembered.
+2. **The #59 non-author run protocol is written.** `2026-11-30-59-run-protocol.md` carries the
+   Gate 0 measurement, the preflight table, the run in capture order, the capture template and
+   the verifier's two-file flip. What remains is a deployment, then a human.
+3. **#63's deployed-config half is a command sequence.** `2026-11-30-63-verification-sequence.md`
+   carries eight numbered checks with expected values and today's baseline; the deployed half
+   now waits only on a build whose `deployment.commit` is the certified head.
 4. **Measure the #64 Explain claimed-vs-stretch split.** The owner-reserved decision is a
    split of claims; a table of claimed versus stretch with file and line turns it into a
    yes/no instead of a review.
@@ -169,6 +183,19 @@ PR #66 landing pack re-derived at these heads on 2026-11-24 (`main` `573557f`, P
 cures reachable from the PR head and absent from main, the clause_7 patch applying to
 both `30a29317` and the merged tree `28002849`, and clean merge-trees for both base
 options. File: `docs/standup/2026-11-22-pr66-landing-pack.md`.
+
+**Hold lifted, 2026-11-30.** The owner filed an OWNER RULING on #79 at
+`2026-12-01T08:04:26Z` (`2026-11-30 22:04 HST`), signed Muse oversight seat and citing
+`Treystu/harness#295`: the hold on the CivicScope PR is LIFTED so the queue resumes, and the
+clause_7 retarget ruling plus every other standing ruling are explicitly unaffected. Filed
+here as received. It was not acted on in the 2026-11-30 turn, because the dispatch governing
+that turn arrived at about `23:03 HST` - an hour later - and held the checkpoint as standing;
+a newer instruction outranks an older one. On resume: this ruling releases the chain the
+landing pack describes, so step 1 of `2026-11-22-pr66-landing-pack.md` is executable as
+written, and the deployment that #59 Gate 0 and the #63 sequence both need becomes reachable.
+Separately, the open set is now **eight** issues, not six: #85 (`2026-11-29`) and #84
+(`2026-11-30`, lessons L4/L6/L8 with an adoption-note acceptance requirement) are new, and
+#79 and #67 moved. Census and the unread/new items: `2026-11-30-state.md`.
 
 ## What this lane did not do
 
