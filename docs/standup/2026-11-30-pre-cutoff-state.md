@@ -98,3 +98,26 @@ not exist yet; the packs turn each into a single mechanical step for the turn th
 The window was open at the clock reading above. If this file is read later, it is a record of
 that moment, not a claim about the repository now: re-read the heads table before relying on
 any SHA in it.
+
+## Re-verification at `Mon Nov 30 23:26:14 HST 2026`
+
+A second dispatch arrived while the window was still open, so the state was re-read instead of
+assumed. Nothing moved, and no new document was filed for it: this section is the record.
+
+| Check | Reading |
+| --- | --- |
+| Open issues | `totalCount` 8; numbers and `updatedAt` identical to the 23:19 reading (85, 84, 79, 67, 64, 63, 59, 31) |
+| `refs/heads/main` | `573557f5cd7200da70bd472df9208e7282f40b71` |
+| `refs/heads/lane/submission` | `30a29317ba329333bae9a7d45dd3c6ab9c60de52` |
+| `refs/pull/66/head` | `30a29317ba329333bae9a7d45dd3c6ab9c60de52` |
+| `refs/pull/32/head` | `d303e04aa9a890da2f5e5fa8392e014bdda9c2ee` |
+| Lane branch | `2f7a1fb9d5c56580bb0371af7faf077c16fadf65` (this turn's parent; unchanged by the re-check) |
+| Divergence `main...lane` | `9 127` |
+| Merge tree | `28002849ffd743f078ec27bdb75727470bfa605f`, exit 0 |
+| clause_7 patch at the PR head | `git apply --cached --check` exit 0 |
+| Cures `06900bb`, `906ac8b`, `c4497e5` | PR head yes, `main` no, all three |
+
+Every value equals the corresponding row above, so the eight-issue census, the landing pack's
+preconditions and the three prep packs remain current without amendment. No merge, deploy, PR
+edit, instrument edit, ref deletion or issue act was performed between the two readings, and
+the checkpoint was held at both.
